@@ -1,18 +1,320 @@
-let botMessage = document.createElement("div");
-    botMessage.className = "message bot";
-    botMessage.textContent = reply;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELORA AI</title>
 
-    chatbox.appendChild(botMessage);
-
-    chatbox.scrollTop = chatbox.scrollHeight;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-document.getElementById("userInput").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-        sendMessage();
+body {
+    font-family: Arial, sans-serif;
+    background: #071326;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #243b59;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #42d9ff;
+}
+
+.logo span {
+    color: white;
+}
+
+select {
+    padding: 9px;
+    border-radius: 8px;
+    background: #142b48;
+    color: white;
+    border: 1px solid #42d9ff;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 18px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    margin-top: 55px;
+}
+
+h1 span {
+    color: #42d9ff;
+}
+
+.subtitle {
+    color: #b7c9dd;
+    margin: 15px 0 35px;
+    line-height: 1.7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #122641;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #294968;
+    text-align: left;
+}
+
+.card h3 {
+    color: #42d9ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #c5d3e2;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.chatbox {
+    background: #122641;
+    border: 1px solid #294968;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+#messages {
+    min-height: 100px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.message {
+    background: #203b5b;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 10px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #075b7b;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #42617e;
+    background: #071326;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    padding: 13px 19px;
+    background: #00bde8;
+    border: none;
+    border-radius: 9px;
+    color: #071326;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #70e4ff;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #829bb5;
+    font-size: 13px;
+}
+
+@media(max-width:500px) {
+    h1 {
+        font-size: 30px;
     }
-});
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HELORA<span> AI</span></div>
+
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="si">සිංහල</option>
+        <option value="ta">தமிழ்</option>
+    </select>
+</header>
+
+<div class="container">
+
+    <h1 id="title">Welcome to <span>HELORA AI</span></h1>
+
+    <p class="subtitle" id="subtitle">
+        Your Intelligent AI Assistant.<br>
+        Ask questions. Explore knowledge. Discover possibilities.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>⚖️ Legal AI</h3>
+            <p>Explore Sri Lankan laws, legal information and legal research.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌍 Multilingual AI</h3>
+            <p>Communicate in Sinhala, English and Tamil.</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Education</h3>
+            <p>Learn new subjects and explore knowledge.</p>
+        </div>
+
+        <div class="card">
+            <h3>💡 Smart Assistant</h3>
+            <p>Get help with everyday questions and ideas.</p>
+        </div>
+
+    </div>
+
+    <div class="chatbox">
+
+        <div id="messages">
+            <div class="message">
+                🤖 Welcome to HELORA AI! Ask me anything.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask HELORA AI anything..."
+                onkeydown="if(event.key==='Enter') sendMessage()"
+            >
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>HELORA AI © 2026</p>
+    <p>Intelligence Without Borders</p>
+    <p>Sri Lanka</p>
+</footer>
+
+<script>
+
+const translations = {
+    en: {
+        title: 'Welcome to <span>HELORA AI</span>',
+        subtitle: 'Your Intelligent AI Assistant.<br>Ask questions. Explore knowledge. Discover possibilities.',
+        placeholder: 'Ask HELORA AI anything...',
+        welcome: 'Welcome to HELORA AI! Ask me anything.',
+        empty: 'Please enter your question.',
+        demo: 'HELORA AI interface is ready! Real AI answers will be enabled after connecting an AI service.'
+    },
+
+    si: {
+        title: 'HELORA AI වෙත සාදරයෙන් පිළිගනිමු',
+        subtitle: 'ඔබේ බුද්ධිමත් AI සහායකයා.<br>ප්‍රශ්න අසන්න. දැනුම සොයන්න.',
+        placeholder: 'ඔබේ ප්‍රශ්නය මෙහි ලියන්න...',
+        welcome: 'HELORA AI වෙත සාදරයෙන් පිළිගනිමු!',
+        empty: 'කරුණාකර ප්‍රශ්නයක් ඇතුළත් කරන්න.',
+        demo: 'HELORA AI වෙබ් අඩවිය සූදානම්. සැබෑ AI පිළිතුරු ලබාගැනීමට AI සේවාවක් සම්බන්ධ කළ යුතුය.'
+    },
+
+    ta: {
+        title: 'HELORA AI உங்களை வரவேற்கிறது',
+        subtitle: 'உங்கள் அறிவார்ந்த AI உதவியாளர்.<br>கேள்விகளைக் கேளுங்கள். அறிவைத் தேடுங்கள்.',
+        placeholder: 'உங்கள் கேள்வியை இங்கே எழுதுங்கள்...',
+        welcome: 'HELORA AI உங்களை வரவேற்கிறது!',
+        empty: 'தயவுசெய்து ஒரு கேள்வியை உள்ளிடவும்.',
+        demo: 'HELORA AI இணையதளம் தயாராக உள்ளது. உண்மையான AI பதில்களுக்கு AI சேவையை இணைக்க வேண்டும்.'
+    }
+};
+
+function changeLanguage() {
+    const lang = document.getElementById('language').value;
+    const t = translations[lang];
+
+    document.getElementById('title').innerHTML = t.title;
+    document.getElementById('subtitle').innerHTML = t.subtitle;
+    document.getElementById('question').placeholder = t.placeholder;
+    document.getElementById('messages').innerHTML =
+        '<div class="message">🤖 ' + t.welcome + '</div>';
+}
+
+function sendMessage() {
+    const input = document.getElementById('question');
+    const messages = document.getElementById('messages');
+    const lang = document.getElementById('language').value;
+    const question = input.value.trim();
+
+    if (!question) {
+        alert(translations[lang].empty);
+        return;
+    }
+
+    const userMessage = document.createElement('div');
+    userMessage.className = 'message user';
+    userMessage.textContent = 'You: ' + question;
+
+    messages.appendChild(userMessage);
+
+    input.value = '';
+
+    const botMessage = document.createElement('div');
+    botMessage.className = 'message';
+    botMessage.textContent = '🤖 ' + translations[lang].demo;
+
+    messages.appendChild(botMessage);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
 </script>
 
-</body>  Helora - AI
+</body>
 </html>
